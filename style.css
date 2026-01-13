@@ -1,0 +1,271 @@
+/* Reset Básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  /* Gradiente suave animado */
+  background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #fad0c4, #a18cd1);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+  
+  height: 100vh;
+  overflow: hidden; /* Impede rolagem na tela principal */
+  font-family: 'Quicksand', sans-serif;
+  color: #4a4a4a;
+}
+
+/* Animação do fundo */
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Estrutura das Telas */
+.tela {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.8s ease, visibility 0.8s;
+  z-index: 1;
+}
+
+.tela.ativa {
+  opacity: 1;
+  visibility: visible;
+  z-index: 10;
+}
+
+/* Efeito Glassmorphism (O cartão de vidro) */
+.conteudo-glass {
+  background: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  
+  padding: 40px 30px;
+  text-align: center;
+  max-width: 90%;
+  width: 400px; /* Tamanho bom para PC e Celular */
+  
+  /* Animação de entrada do cartão */
+  transform: translateY(20px);
+  transition: transform 0.8s ease;
+}
+
+.tela.ativa .conteudo-glass {
+  transform: translateY(0);
+}
+
+/* Tipografia */
+h1, h2 {
+  font-family: 'Great Vibes', cursive;
+  color: #6a0dad; /* Roxo suave */
+  font-weight: 400;
+  margin-bottom: 15px;
+}
+
+h1 { font-size: 3rem; line-height: 1.2; }
+h2 { font-size: 2.2rem; }
+
+p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+/* Botões */
+.botoes {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.btn {
+  padding: 12px 30px;
+  border-radius: 50px;
+  border: none;
+  font-size: 1rem;
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.sim {
+  background: linear-gradient(to right, #a18cd1, #fbc2eb);
+  color: white;
+  box-shadow: 0 4px 15px rgba(161, 140, 209, 0.4);
+}
+
+.sim:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(161, 140, 209, 0.6);
+}
+
+.nao {
+  background: transparent;
+  border: 2px solid #fff;
+  color: #555; /* Texto um pouco mais escuro para ler melhor */
+}
+
+.nao:hover {
+  background: rgba(255,255,255,0.3);
+}
+
+/* Estilos da Carta (Carrossel) */
+.carta-container {
+  display: flex;
+  flex-direction: row;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  justify-content: flex-start; /* Importante para o scroll funcionar */
+  
+  /* Esconder barra de rolagem */
+  scrollbar-width: none; /* Firefox */
+}
+.carta-container::-webkit-scrollbar {
+  display: none; /* Chrome/Safari */
+}
+
+.pagina {
+  min-width: 100vw;
+  height: 100vh;
+  scroll-snap-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  flex-shrink: 0; /* Impede que as páginas encolham */
+}
+
+/* Imagens */
+.foto-frame {
+  margin-bottom: 20px;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  background: rgba(255,255,255,0.5);
+  min-height: 100px; /* Altura mínima se não tiver foto */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.foto-frame img {
+  max-width: 100%;
+  max-height: 250px;
+  display: block;
+  object-fit: cover;
+}
+
+/* Seta Animada */
+.seta-container {
+  margin-top: 15px;
+  opacity: 0.6;
+  animation: bounceRight 1.5s infinite;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.texto-seta {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.seta {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+@keyframes bounceRight {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(10px); }
+}
+
+/* Elementos Flutuantes (Background) */
+.bg-hearts {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.heart {
+  position: absolute;
+  font-size: 2rem;
+  opacity: 0.3;
+  animation: floatUp 15s linear infinite;
+  bottom: -50px;
+}
+
+.heart:nth-child(1) { left: 10%; animation-duration: 12s; animation-delay: 0s; }
+.heart:nth-child(2) { left: 30%; animation-duration: 18s; animation-delay: 2s; font-size: 1.5rem;}
+.heart:nth-child(3) { left: 70%; animation-duration: 10s; animation-delay: 5s; }
+.heart:nth-child(4) { left: 90%; animation-duration: 15s; animation-delay: 1s; font-size: 2.5rem;}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  20% { opacity: 0.5; }
+  80% { opacity: 0.5; }
+  100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+
+/* Ajuste Responsivo para Telas Pequenas */
+@media (max-height: 600px) {
+  .conteudo-glass {
+    padding: 20px;
+    padding-top: 10px;
+  }
+  h1 { font-size: 2.5rem; }
+  .foto-frame img { max-height: 150px; }
+}
+
+/* --- Adicione isso ao final do CSS --- */
+
+/* Ajuste específico para a imagem de drama/meme */
+.meme-frame {
+  max-width: 250px; /* Limita a largura para não ficar gigante */
+  margin: 10px auto; /* Centraliza */
+  background: transparent; /* Remove fundo branco se for png/sticker */
+  box-shadow: none; /* Remove sombra pesada para ficar mais leve */
+  border-radius: 10px;
+}
+
+.meme-frame img {
+  max-height: 180px; /* Altura máxima para caber na tela do celular */
+  object-fit: contain; /* Garante que a imagem inteira apareça */
+}
+
+.texto-drama {
+  font-weight: bold;
+  font-style: italic;
+  font-size: 1.2rem;
+  margin-top: 10px;
+  color: #5a3e75; /* Um roxo mais escuro para destaque */
+}
